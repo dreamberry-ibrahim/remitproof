@@ -1,0 +1,1 @@
+{"dependencies":{"@stellar/stellar-sdk":"^13.0.0"},"description":"Verifiable remittance receipts anchored on Stellar — expat workers prove what they sent home; family/employers verify in one click.","license":"MIT","name":"remitproof","private":true,"scripts":{"anchor":"node scripts/anchor-testnet.mjs","test":"node test/proof.test.mjs"},"type":"module","version":"0.1.0"}

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RemitProof — prove what you sent home</title>
+<style>body{font-family:system-ui;max-width:640px;margin:2rem auto;padding:0 1rem}label{display:block;margin:.6rem 0 .2rem}input{width:100%;padding:.5rem}button{margin-top:1rem;padding:.6rem 1.2rem}code{word-break:break-all;background:#f2f2f2;padding:.4rem;display:block}</style></head>
+<body><h1>RemitProof</h1><p>Millions of expat workers send money home with only a paper slip as proof. RemitProof fingerprints each remittance (SHA-256) and anchors it on Stellar, so family, employers or banks can verify it forever — no account, no fee to check.</p>
+<form id="f">
+<label>Sender <input name="sender" value="Ibrahim (Al Lith)" required></label>
+<label>Receiver <input name="receiver" value="Family (Chattogram)" required></label>
+<label>Amount <input name="amount" value="500.00" required></label>
+<label>Currency <input name="currency" value="SAR" required></label>
+<label>Corridor <input name="corridor" value="SA-&gt;BD" required></label>
+<label>Date <input name="date" type="date" value="2026-12-20" required></label>
+<label>Reference <input name="reference" value="DEMO-001" required></label>
+<button>Create fingerprint</button></form>
+<p id="out"></p>
+<script type="module">
+import { fingerprint } from "./src/proof.mjs";
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const rec = Object.fromEntries(new FormData(e.target));
+  const fp = await fingerprint(rec);
+  document.getElementById("out").innerHTML =
+    `Fingerprint (anchor this on Stellar testnet with <code>npm run anchor</code>):<code>${fp}</code>` +
+    `Change any field and the fingerprint changes — that is the tamper-proof.`;
+});
+</script></body></html>
